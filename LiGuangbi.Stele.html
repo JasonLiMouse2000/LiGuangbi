@@ -1,0 +1,519 @@
+<!--
+  Copyright (c) 2026 The Li Guangbi Project. All rights reserved.
+  Code is licensed under the MIT License; curated content is licensed under CC BY-SA 4.0.
+  See the LICENSE file in the project root for full license information.
+
+  版权所有 (c) 2026 李光弼项目（The Li Guangbi Project）。保留所有权利。
+  本项目源码基于 MIT 开源协议发布；整理与编撰内容基于 CC BY-SA 4.0 协议共享。
+  完整的许可信息请参阅项目根目录下的 LICENSE 文件。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Li Guangbi Project | 李光弼 项目</title>
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --card:#fffdf7;
+    --ink:#1d1a16;
+    --ink-soft:#575046;
+    --vermilion:#ae322b;
+    --vermilion-deep:#7f231d;
+    --bronze:#8b7a58;
+    --line:rgba(29,26,22,.14);
+    --line-soft:rgba(29,26,22,.08);
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 10% 12%, rgba(174,50,43,.05), transparent 40%),
+      radial-gradient(circle at 88% 6%, rgba(139,122,88,.13), transparent 42%),
+      repeating-linear-gradient(0deg, rgba(29,26,22,.014) 0 1px, transparent 1px 3px);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Songti SC','STSong','SimSun',Georgia,serif;}
+  @keyframes riseIn{from{opacity:.92;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .reveal{animation:riseIn .72s cubic-bezier(.2,.8,.2,1) both;}
+  .stagger>*{animation:riseIn .72s cubic-bezier(.2,.8,.2,1) both;}
+  .stagger>*:nth-child(1){animation-delay:.04s}
+  .stagger>*:nth-child(2){animation-delay:.10s}
+  .stagger>*:nth-child(3){animation-delay:.16s}
+  .stagger>*:nth-child(4){animation-delay:.22s}
+  .stagger>*:nth-child(5){animation-delay:.28s}
+  .stagger>*:nth-child(6){animation-delay:.34s}
+  .stagger>*:nth-child(7){animation-delay:.40s}
+  .stagger>*:nth-child(8){animation-delay:.46s}
+  .seal{
+    border:1px solid rgba(174,50,43,.55);
+    color:var(--vermilion);
+    border-radius:4px;
+  }
+  .chev{transition:transform .25s ease;}
+  details[open] .chev{transform:rotate(180deg);}
+  ::selection{background:rgba(174,50,43,.18);}
+ /* 顶部 masthead：仿 freebsd.org 的顶栏与字标版式 */
+  .fb-stack{
+    font-family:-apple-system,BlinkMacSystemFont,"avenir next",avenir,"segoe ui","helvetica neue",helvetica,Cantarell,Ubuntu,roboto,noto,arial,sans-serif;
+  }
+  .fb-title{
+    font-family:-apple-system,BlinkMacSystemFont,"avenir next",avenir,"segoe ui","helvetica neue",helvetica,Cantarell,Ubuntu,roboto,noto,arial,sans-serif;
+    font-size:clamp(28px,6.2vw,54px);
+    line-height:1.06;
+    font-weight:600;
+    letter-spacing:-.005em;
+    color:#1d1a16;
+    text-shadow:0 1px 0 rgba(255,255,255,.6);
+  }
+  .fb-tagline{
+    font-family:-apple-system,BlinkMacSystemFont,"avenir next",avenir,"segoe ui","helvetica neue",helvetica,Cantarell,Ubuntu,roboto,noto,arial,sans-serif;
+    color:#444;
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- 顶部朱红色带 -->
+<div class="h-[3px] w-full bg-[linear-gradient(90deg,#7f231d,#ae322b_38%,#c9973f_68%,#8b7a58)]"></div>
+
+<!-- 顶部 masthead：仿 www.freebsd.org 顶部版式 -->
+<header id="site-top" class="fb-stack">
+  <!-- 红色顶栏 -->
+  <div class="w-full bg-[#ab2b28] text-white">
+    <div class="mx-auto max-w-[1120px] px-5 md:px-8 py-3 md:py-0 md:h-[82px] flex flex-col md:flex-row md:items-center gap-y-3 md:gap-x-8">
+      <a href="#site-top" class="flex items-center gap-3 shrink-0">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" class="shrink-0">
+          <circle cx="17" cy="17" r="15.4" fill="none" stroke="#fff" stroke-width="1.6"></circle>
+          <path d="M10 24 L17 8.5 L24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></path>
+          <path d="M12.4 18.6 H21.6" fill="none" stroke="#fff" stroke-width="1.6"></path>
+        </svg>
+        <span class="text-[15px] font-medium tracking-[.03em]">Li Guangbi</span>
+      </a>
+      <nav aria-label="主导航" class="md:ml-auto flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px]">
+        <a href="#sec-form" class="hover:underline underline-offset-4 decoration-white/60">形制与内容</a>
+        <a href="#sec-history" class="hover:underline underline-offset-4 decoration-white/60">历史背景</a>
+        <a href="#sec-transmission" class="hover:underline underline-offset-4 decoration-white/60">流传历史</a>
+        <a href="#sec-protect" class="hover:underline underline-offset-4 decoration-white/60">保护与现状</a>
+        <a href="#sec-refs" class="hover:underline underline-offset-4 decoration-white/60">参考资料</a>
+      </nav>
+    </div>
+  </div>
+  <!-- 居中大标题（仿 freebsd.org 首页字标） -->
+  <div class="w-full border-b border-[var(--line-soft)]">
+    <div class="mx-auto max-w-[1120px] px-5 md:px-8 pt-10 pb-8 md:pt-14 md:pb-11 text-center">
+      <h1 class="fb-title">The Li Guangbi Project</h1>
+      <h1 class="fb-title">李光弼 项目</h1>
+      <p class="fb-tagline mt-3 text-[15px] md:text-[17px] tracking-[.02em]">A Tang Dynasty Stele by Yan Zhenqing · A.D. 764</p>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<header class="mx-auto max-w-[1120px] px-5 md:px-8 pt-9 pb-8 md:pt-12 md:pb-10">
+  <div class="grid gap-8 md:gap-12 md:grid-cols-[1.15fr_.85fr] md:items-center">
+    <div class="reveal">
+      <div class="flex flex-wrap items-center gap-3 mb-5">
+        <span class="seal px-2.5 py-1 text-[12px] leading-none">唐碑 · 文物</span>
+        <span class="text-[12px] tracking-[.24em] text-[var(--ink-soft)]">TANG DYNASTY STELE</span>
+      </div>
+      <h1 class="serif text-[46px] md:text-[74px] leading-[1.04] font-bold tracking-tight">李光弼碑</h1>
+      <p class="mt-4 serif text-[18px] md:text-[23px] text-[var(--vermilion-deep)]">颜真卿撰文的唐代碑刻</p>
+      <p class="mt-5 max-w-[520px] text-[16px] leading-[1.8] text-[var(--ink-soft)]">唐广德二年（764 年）十一月立，现藏于富平文庙博物馆。1956 年被公布为陕西省重点文物保护单位。</p>
+    </div>
+    <figure class="reveal">
+      <img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261219/4fd013d_liguangbi-bei.jpg?responseContentDisposition=attachment%3B+filename%3D%22liguangbi-bei.jpg%22" alt="李光弼碑概述图" loading="lazy"
+           class="w-full max-w-[250px] md:max-w-[330px] mx-auto rounded-[2px] border border-[var(--line)] bg-white shadow-[0_16px_44px_-20px_rgba(29,26,22,.55)]">
+      <figcaption class="mt-3 text-center text-[12px] text-[var(--ink-soft)]">李光弼碑 · 词条概述图</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- 基本信息 -->
+<section class="mx-auto max-w-[1120px] px-5 md:px-8">
+  <div class="rounded-[6px] border border-[var(--line)] bg-[var(--card)] shadow-[0_12px_34px_-24px_rgba(29,26,22,.6)] overflow-hidden">
+    <div class="px-5 md:px-6 pt-4 pb-3 border-b border-[var(--line-soft)]">
+      <span class="serif text-[17px] font-bold tracking-wide">基本信息</span>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-[1px] bg-[var(--line-soft)]">
+      <div class="bg-[var(--card)] px-5 py-4">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">中文名</div>
+        <div class="mt-1.5 text-[16px] font-medium">李光弼碑</div>
+      </div>
+      <div class="bg-[var(--card)] px-5 py-4">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">地理位置</div>
+        <div class="mt-1.5 text-[16px] font-medium">富平县城文庙内</div>
+      </div>
+      <div class="bg-[var(--card)] px-5 py-4">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">高度</div>
+        <div class="mt-1.5 text-[16px] font-medium serif">3.92 米</div>
+      </div>
+      <div class="bg-[var(--card)] px-5 py-4">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">宽度</div>
+        <div class="mt-1.5 text-[16px] font-medium serif">1.25 米</div>
+      </div>
+      <div class="bg-[var(--card)] px-5 py-4">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">创作年代</div>
+        <div class="mt-1.5 text-[16px] font-medium">唐广德二年（764 年）十一月</div>
+      </div>
+      <div class="bg-[var(--card)] px-5 py-4">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">类别</div>
+        <div class="mt-1.5 text-[16px] font-medium">文物</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 目录 -->
+<nav class="sticky top-0 z-30 mt-9 border-y border-[var(--line)] bg-[rgba(247,242,231,.88)] backdrop-blur-md">
+  <div class="mx-auto max-w-[1120px] px-5 md:px-8 flex items-center gap-1 overflow-x-auto py-2.5 text-[14px]">
+    <span class="serif text-[var(--ink-soft)] shrink-0 pr-3">目录</span>
+    <a href="#sec-form" class="shrink-0 px-3 py-1.5 rounded-full text-[var(--ink-soft)] hover:text-[var(--vermilion-deep)] hover:bg-[rgba(174,50,43,.08)] transition">形制与内容</a>
+    <a href="#sec-history" class="shrink-0 px-3 py-1.5 rounded-full text-[var(--ink-soft)] hover:text-[var(--vermilion-deep)] hover:bg-[rgba(174,50,43,.08)] transition">历史背景</a>
+    <a href="#sec-transmission" class="shrink-0 px-3 py-1.5 rounded-full text-[var(--ink-soft)] hover:text-[var(--vermilion-deep)] hover:bg-[rgba(174,50,43,.08)] transition">流传历史</a>
+    <a href="#sec-protect" class="shrink-0 px-3 py-1.5 rounded-full text-[var(--ink-soft)] hover:text-[var(--vermilion-deep)] hover:bg-[rgba(174,50,43,.08)] transition">保护与现状</a>
+    <a href="#sec-gallery" class="shrink-0 px-3 py-1.5 rounded-full text-[var(--ink-soft)] hover:text-[var(--vermilion-deep)] hover:bg-[rgba(174,50,43,.08)] transition">词条图册</a>
+    <a href="#sec-refs" class="shrink-0 px-3 py-1.5 rounded-full text-[var(--ink-soft)] hover:text-[var(--vermilion-deep)] hover:bg-[rgba(174,50,43,.08)] transition">参考资料</a>
+  </div>
+</nav>
+
+<main class="mx-auto max-w-[1120px] px-5 md:px-8 py-12 md:py-16 space-y-14 md:space-y-20">
+
+  <!-- 概述 -->
+  <section id="sec-overview">
+    <div class="grid gap-6 md:grid-cols-[auto_1fr] md:gap-8 md:items-start">
+      <div class="hidden md:block md:w-[3px] md:h-[64px] bg-[linear-gradient(180deg,var(--vermilion),rgba(174,50,43,0))] rounded-full mt-2"></div>
+      <div>
+        <h2 class="serif text-[26px] md:text-[30px] font-bold">词条概述</h2>
+        <p class="mt-4 text-[16px] md:text-[17px] leading-[1.85] text-[var(--ink-soft)]">李光弼碑，唐碑，现藏于富平文庙博物馆，唐广德二年（764 年）十一月立。碑首浮雕六螭首，碑身长方形，上窄下宽，上薄下厚，通高 3.92 米，宽 1.25 米，厚 0.40 米。碑圭阴刻篆书“大唐太尉兼侍中临淮武穆王赠太保李公神道碑”。碑文行书，颜真卿撰文，张少悌书丹。1956 年被公布为陕西省重点文物保护单位。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 形制与内容 -->
+  <section id="sec-form" class="scroll-mt-[70px]">
+    <h2 class="serif text-[26px] md:text-[30px] font-bold">形制与内容</h2>
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_.82fr] lg:gap-12 lg:items-start">
+      <div>
+        <p class="text-[16px] md:text-[17px] leading-[1.85] text-[var(--ink-soft)]">李光弼碑，又称李光弼神道碑，通高 3.92 米，宽 1.25 米，厚 0.40 米。碑首浮雕六螭首，碑身长方形，上窄下宽，上薄下厚。碑圭阴刻篆书“大唐太尉兼侍中临淮武穆王赠太保李公神道碑”二十字，分四行，每行五字。碑文行书，颜真卿撰文，张少悌书丹。刻碑树立于广德二年（公元 764 年）十一月。</p>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <div class="rounded-[5px] border border-[var(--line)] bg-[var(--card)] px-4 py-3.5">
+            <div class="text-[12px] tracking-[.14em] text-[var(--ink-soft)]">碑首</div>
+            <div class="mt-1 text-[15px] font-medium">浮雕六螭首</div>
+          </div>
+          <div class="rounded-[5px] border border-[var(--line)] bg-[var(--card)] px-4 py-3.5">
+            <div class="text-[12px] tracking-[.14em] text-[var(--ink-soft)]">碑身</div>
+            <div class="mt-1 text-[15px] font-medium">上窄下宽 · 上薄下厚</div>
+          </div>
+          <div class="rounded-[5px] border border-[var(--line)] bg-[var(--card)] px-4 py-3.5">
+            <div class="text-[12px] tracking-[.14em] text-[var(--ink-soft)]">碑文书体</div>
+            <div class="mt-1 text-[15px] font-medium">行书</div>
+          </div>
+          <div class="rounded-[5px] border border-[var(--line)] bg-[var(--card)] px-4 py-3.5">
+            <div class="text-[12px] tracking-[.14em] text-[var(--ink-soft)]">撰文 · 书丹</div>
+            <div class="mt-1 text-[15px] font-medium">颜真卿 · 张少悌</div>
+          </div>
+        </div>
+
+        <details class="mt-6 rounded-[6px] border border-[var(--line)] bg-[var(--card)] overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 px-5 py-4 text-[15px] font-medium cursor-pointer select-none list-none">
+            <span>碑圭阴刻篆书释文 · 20 字，4 行 × 5 字</span>
+            <svg class="chev w-[18px] h-[18px] shrink-0 text-[var(--vermilion)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </summary>
+          <div class="px-5 pb-6 pt-2 border-t border-[var(--line-soft)]">
+            <p class="text-[13px] text-[var(--ink-soft)] mb-5">篆书竖排，自右向左读，共四行、每行五字。</p>
+            <div class="flex flex-row-reverse justify-center gap-5 md:gap-7 py-3">
+              <div class="flex flex-col items-center serif text-[22px] md:text-[26px] leading-[1.15] text-[var(--ink)]">
+                <span>大</span><span>唐</span><span>太</span><span>尉</span><span>兼</span>
+              </div>
+              <div class="flex flex-col items-center serif text-[22px] md:text-[26px] leading-[1.15] text-[var(--ink)]">
+                <span>侍</span><span>中</span><span>临</span><span>淮</span><span>武</span>
+              </div>
+              <div class="flex flex-col items-center serif text-[22px] md:text-[26px] leading-[1.15] text-[var(--ink)]">
+                <span>穆</span><span>王</span><span>赠</span><span>太</span><span>保</span>
+              </div>
+              <div class="flex flex-col items-center serif text-[22px] md:text-[26px] leading-[1.15] text-[var(--ink)]">
+                <span>李</span><span>公</span><span>神</span><span>道</span><span>碑</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <figure class="rounded-[6px] border border-[var(--line)] bg-[var(--card)] p-5 md:p-6">
+        <div class="text-[13px] tracking-[.16em] text-[var(--ink-soft)] mb-4">形制示意</div>
+        <svg viewBox="0 0 300 470" role="img" aria-label="李光弼碑形制示意：上窄下宽，通高 3.92 米，宽 1.25 米，厚 0.40 米" class="w-full max-w-[300px] mx-auto">
+          <defs>
+            <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0e9da"></stop>
+              <stop offset="0.5" stop-color="#e4dac6"></stop>
+              <stop offset="1" stop-color="#d7c9ae"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M62 400 L238 400 L224 434 L76 434 Z" fill="#cdbfa3" stroke="#8b7a58" stroke-width="1.4" stroke-linejoin="round"></path>
+          <path d="M104 96 L196 96 L206 400 L94 400 Z" fill="url(#stone)" stroke="#8b7a58" stroke-width="1.6"></path>
+          <path d="M104 96 Q150 50 196 96 Z" fill="url(#stone)" stroke="#8b7a58" stroke-width="1.6"></path>
+          <path d="M118 83 Q150 63 182 83" fill="none" stroke="#8b7a58" stroke-width="1" opacity="0.75"></path>
+          <path d="M124 74 Q150 56 176 74" fill="none" stroke="#8b7a58" stroke-width="1" opacity="0.5"></path>
+          <rect x="120" y="116" width="60" height="76" fill="none" stroke="#ae322b" stroke-width="1.2" stroke-dasharray="4 3"></rect>
+          <g stroke="#a89a80" stroke-width="1" opacity="0.8">
+            <line x1="132" y1="216" x2="168" y2="216"></line>
+            <line x1="131" y1="232" x2="169" y2="232"></line>
+            <line x1="130" y1="248" x2="170" y2="248"></line>
+            <line x1="130" y1="264" x2="170" y2="264"></line>
+            <line x1="129" y1="280" x2="171" y2="280"></line>
+            <line x1="129" y1="296" x2="171" y2="296"></line>
+            <line x1="128" y1="312" x2="172" y2="312"></line>
+            <line x1="128" y1="328" x2="172" y2="328"></line>
+          </g>
+          <g stroke="#ae322b" stroke-width="1">
+            <line x1="230" y1="96" x2="230" y2="400"></line>
+            <line x1="223" y1="96" x2="237" y2="96"></line>
+            <line x1="223" y1="400" x2="237" y2="400"></line>
+          </g>
+          <text x="230" y="248" transform="rotate(90 230 248)" fill="#7f231d" font-size="13" font-family="'PingFang SC','Microsoft YaHei',sans-serif">通高 3.92 米</text>
+          <g stroke="#ae322b" stroke-width="1">
+            <line x1="94" y1="448" x2="206" y2="448"></line>
+            <line x1="94" y1="441" x2="94" y2="455"></line>
+            <line x1="206" y1="441" x2="206" y2="455"></line>
+          </g>
+          <text x="150" y="466" text-anchor="middle" fill="#7f231d" font-size="13" font-family="'PingFang SC','Microsoft YaHei',sans-serif">宽 1.25 米</text>
+          <text x="150" y="34" text-anchor="middle" fill="#8b7a58" font-size="12" font-family="'PingFang SC','Microsoft YaHei',sans-serif">碑首浮雕六螭首</text>
+        </svg>
+        <figcaption class="mt-4 text-center text-[12px] text-[var(--ink-soft)]">碑身长方形，上窄下宽、上薄下厚；厚度 0.40 米</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 历史背景 -->
+  <section id="sec-history" class="scroll-mt-[70px]">
+    <h2 class="serif text-[26px] md:text-[30px] font-bold">历史背景</h2>
+    <p class="mt-4 max-w-[860px] text-[16px] md:text-[17px] leading-[1.85] text-[var(--ink-soft)]">李光弼（708—764），契丹族，唐代名将，平定安史之乱与郭子仪齐名，官至太尉、侍中，封临淮郡王，谥武穆。广德二年（764 年）七月病逝于徐州，同年十一月葬于富平县。李光弼墓位于富平县觅子乡别家村西北约 1 公里处，墓园现存唐碑、清碑各一通，其中唐碑为其父李楷洛的神道碑，由杨炎撰文，隶书，刻立于大历三年（768 年）三月，与李光弼神道碑并非同一碑刻。</p>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.25fr_.75fr] lg:gap-12 lg:items-start">
+      <div>
+        <div class="text-[13px] tracking-[.16em] text-[var(--ink-soft)] mb-5">生平与碑刻大事记</div>
+        <ol class="relative border-l border-[var(--line)] pl-7 space-y-7 stagger">
+          <li class="relative">
+            <span class="absolute -left-[33px] top-[7px] w-[11px] h-[11px] rounded-full bg-[var(--vermilion)] ring-4 ring-[rgba(174,50,43,.14)]"></span>
+            <div class="serif text-[19px] md:text-[21px] font-bold text-[var(--vermilion-deep)]">公元 708 年</div>
+            <p class="mt-1.5 text-[16px] leading-[1.75] text-[var(--ink-soft)]">李光弼出生，契丹族，唐代名将，后与郭子仪齐名，官至太尉、侍中，封临淮郡王，谥武穆。</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[33px] top-[7px] w-[11px] h-[11px] rounded-full bg-[var(--vermilion)] ring-4 ring-[rgba(174,50,43,.14)]"></span>
+            <div class="serif text-[19px] md:text-[21px] font-bold text-[var(--vermilion-deep)]">764 年七月</div>
+            <p class="mt-1.5 text-[16px] leading-[1.75] text-[var(--ink-soft)]">病逝于徐州。</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[33px] top-[7px] w-[11px] h-[11px] rounded-full bg-[var(--vermilion)] ring-4 ring-[rgba(174,50,43,.14)]"></span>
+            <div class="serif text-[19px] md:text-[21px] font-bold text-[var(--vermilion-deep)]">764 年十一月</div>
+            <p class="mt-1.5 text-[16px] leading-[1.75] text-[var(--ink-soft)]">葬于富平县；李光弼碑刻立，即本词条所记唐碑。</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[33px] top-[7px] w-[11px] h-[11px] rounded-full bg-[var(--bronze)] ring-4 ring-[rgba(139,122,88,.16)]"></span>
+            <div class="serif text-[19px] md:text-[21px] font-bold text-[var(--vermilion-deep)]">768 年三月</div>
+            <p class="mt-1.5 text-[16px] leading-[1.75] text-[var(--ink-soft)]">李光弼墓园唐碑（其父李楷洛神道碑）刻立，杨炎撰文，隶书；与本碑并非同一碑刻。</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[33px] top-[7px] w-[11px] h-[11px] rounded-full bg-[var(--bronze)] ring-4 ring-[rgba(139,122,88,.16)]"></span>
+            <div class="serif text-[19px] md:text-[21px] font-bold text-[var(--vermilion-deep)]">1956 年</div>
+            <p class="mt-1.5 text-[16px] leading-[1.75] text-[var(--ink-soft)]">被公布为陕西省重点文物保护单位。</p>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="rounded-[6px] border border-[var(--line)] bg-[var(--card)] p-5 md:p-6 self-start">
+        <div class="text-[13px] tracking-[.16em] text-[var(--ink-soft)] mb-4">墓园与小碑之别</div>
+        <dl class="space-y-4">
+          <div>
+            <dt class="text-[12px] tracking-[.12em] text-[var(--ink-soft)]">墓址</dt>
+            <dd class="mt-1 text-[15px] leading-[1.7]">富平县觅子乡别家村西北约 1 公里处</dd>
+          </div>
+          <div class="h-[1px] bg-[var(--line-soft)]"></div>
+          <div>
+            <dt class="text-[12px] tracking-[.12em] text-[var(--ink-soft)]">墓园现存</dt>
+            <dd class="mt-1 text-[15px] leading-[1.7]">唐碑、清碑各一通</dd>
+          </div>
+          <div class="h-[1px] bg-[var(--line-soft)]"></div>
+          <div>
+            <dt class="text-[12px] tracking-[.12em] text-[var(--ink-soft)]">墓园唐碑</dt>
+            <dd class="mt-1 text-[15px] leading-[1.7]">其父李楷洛神道碑，杨炎撰文、隶书，大历三年（768 年）三月刻立</dd>
+          </div>
+          <div class="h-[1px] bg-[var(--line-soft)]"></div>
+          <div>
+            <dt class="text-[12px] tracking-[.12em] text-[var(--ink-soft)]">与李光弼神道碑</dt>
+            <dd class="mt-1 text-[15px] leading-[1.7] text-[var(--vermilion-deep)]">并非同一碑刻</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 流传历史 -->
+  <section id="sec-transmission" class="scroll-mt-[70px]">
+    <h2 class="serif text-[26px] md:text-[30px] font-bold">流传历史</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
+      <div class="rounded-[6px] border border-[var(--line)] bg-[var(--card)] p-5 md:p-6">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">最初立碑处</div>
+        <div class="mt-2 serif text-[19px] font-bold">李光弼墓前</div>
+        <p class="mt-2 text-[15px] leading-[1.7] text-[var(--ink-soft)]">唐广德二年（764 年）十一月立。</p>
+      </div>
+      <div class="hidden md:flex items-center justify-center">
+        <svg class="w-[36px] h-[24px] text-[var(--bronze)]" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12h28"></path><path d="M24 6l7 6-7 6"></path>
+        </svg>
+      </div>
+      <div class="rounded-[6px] border border-[var(--line)] bg-[var(--card)] p-5 md:p-6">
+        <div class="text-[12px] tracking-[.16em] text-[var(--ink-soft)]">古籍著录时</div>
+        <div class="mt-2 serif text-[19px] font-bold">该碑已在县学</div>
+        <p class="mt-2 text-[15px] leading-[1.7] text-[var(--ink-soft)]">著录显示碑已移置县学，其后辗转至文庙。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 保护与现状 -->
+  <section id="sec-protect" class="scroll-mt-[70px]">
+    <h2 class="serif text-[26px] md:text-[30px] font-bold">保护与现状</h2>
+    <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:gap-10">
+      <p class="text-[16px] md:text-[17px] leading-[1.85] text-[var(--ink-soft)]">碑文因长年风雨侵蚀，字迹漫漶不清。1956 年，被公布为陕西省重点文物保护单位。该碑现藏于富平文庙博物馆。</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-[1px] rounded-[6px] overflow-hidden border border-[var(--line)] bg-[var(--line-soft)]">
+        <div class="bg-[var(--card)] px-5 py-4">
+          <div class="text-[12px] tracking-[.14em] text-[var(--ink-soft)]">保存状态</div>
+          <div class="mt-1 text-[15px] font-medium">字迹漫漶不清</div>
+        </div>
+        <div class="bg-[var(--card)] px-5 py-4">
+          <div class="text-[12px] tracking-[.14em] text-[var(--ink-soft)]">保护级别</div>
+          <div class="mt-1 text-[15px] font-medium">陕西省重点文物保护单位（1956 年）</div>
+        </div>
+        <div class="bg-[var(--card)] px-5 py-4">
+          <div class="text-[12px] tracking-[.14em] text-[var(--ink-soft)]">现藏地</div>
+          <div class="mt-1 text-[15px] font-medium">富平文庙博物馆</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 词条图册 -->
+  <section id="sec-gallery" class="scroll-mt-[70px]">
+    <h2 class="serif text-[26px] md:text-[30px] font-bold">词条图册</h2>
+    <p class="mt-3 text-[13px] tracking-[.1em] text-[var(--ink-soft)]">1 / 1 · 概述图册</p>
+    <figure class="mt-5 rounded-[6px] border border-[var(--line)] bg-[var(--card)] p-4 md:p-6">
+      <img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261219/d3d987c_liguangbi-bei.jpg?responseContentDisposition=attachment%3B+filename%3D%22liguangbi-bei.jpg%22" alt="李光弼碑概述图（大图）" loading="lazy"
+           class="w-full max-w-[440px] mx-auto rounded-[2px] border border-[var(--line)] bg-white">
+      <figcaption class="mt-4 text-center text-[12px] text-[var(--ink-soft)]">李光弼碑 · 概述图册</figcaption>
+    </figure>
+  </section>
+
+  <!-- 参考资料 -->
+  <section id="sec-refs" class="scroll-mt-[70px]">
+    <h2 class="serif text-[26px] md:text-[30px] font-bold">参考资料</h2>
+    <ol class="mt-6 space-y-[1px] rounded-[6px] overflow-hidden border border-[var(--line)] bg-[var(--line-soft)]">
+      <li class="bg-[var(--card)] px-5 py-4 flex gap-4 text-[15px] leading-[1.7]">
+        <span class="serif text-[var(--vermilion-deep)] shrink-0">1</span>
+        <span>【碑碣墓志】李光弼碑</span>
+      </li>
+      <li class="bg-[var(--card)] px-5 py-4 flex gap-4 text-[15px] leading-[1.7]">
+        <span class="serif text-[var(--vermilion-deep)] shrink-0">2</span>
+        <span>李光弼墓 · 陕西省图书馆 · 2016-12-20</span>
+      </li>
+      <li class="bg-[var(--card)] px-5 py-4 flex gap-4 text-[15px] leading-[1.7]">
+        <span class="serif text-[var(--vermilion-deep)] shrink-0">3</span>
+        <span>我市 16 通（方）文物入选 · 渭南市政府门户网站 · 2023-07-20</span>
+      </li>
+      <li class="bg-[var(--card)] px-5 py-4 flex gap-4 text-[15px] leading-[1.7]">
+        <span class="serif text-[var(--vermilion-deep)] shrink-0">4</span>
+        <span>唐太尉李光弼墓 · 富平县人民政府门户网站</span>
+      </li>
+      <li class="bg-[var(--card)] px-5 py-4 flex gap-4 text-[15px] leading-[1.7]">
+        <span class="serif text-[var(--vermilion-deep)] shrink-0">5</span>
+        <span>一位与郭子仪齐名的契丹将军，如何挽救大唐 · 广西梧州市万秀区人民政府门户网站 · 2026-03-02</span>
+      </li>
+      <li class="bg-[var(--card)] px-5 py-4 flex gap-4 text-[15px] leading-[1.7]">
+        <span class="serif text-[var(--vermilion-deep)] shrink-0">6</span>
+        <span>【文学艺术】邢亚荣：庄里的天赋（散文） · 腾讯网 · 2023-02-28</span>
+      </li>
+      <li class="bg-[var(--card)] px-5 py-4 flex gap-4 text-[15px] leading-[1.7]">
+        <span class="serif text-[var(--vermilion-deep)] shrink-0">7</span>
+        <span>垂拱四年四月在美□□ 按碑两面，一面为徐彦伯诗并序 原文全文及出处 · 识典古籍 · 云上平台 · 2025-04-26</span>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<!-- 页脚 / Footer -->
+<footer class="border-t border-[var(--line)] bg-[rgba(255,253,247,.6)]">
+  <div class="mx-auto max-w-[1120px] px-5 md:px-8 py-8">
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-[var(--ink-soft)]">
+      <span id="vercount_container_page_pv" style="display:none">浏览次数 / Views：<b class="text-[var(--ink)]"><span id="vercount_value_page_pv">0</span></b> 次</span>
+      <span>编辑次数 / Edits：<b class="text-[var(--ink)]">17</b> 次</span>
+      <span>最近更新 / Last Updated：<b class="text-[var(--ink)]">2026-12-27</b></span>
+    </div>
+    <div class="mt-6 pt-6 border-t border-[var(--line-soft)] space-y-3.5 text-[13px] leading-[1.85] text-[var(--ink-soft)]">
+      <!-- 版权归属 / Copyright -->
+      <p class="tracking-[.04em]">
+        &copy; 2026 The Li Guangbi Project. All rights reserved.<br>
+        &copy; 2026 李光弼项目（The Li Guangbi Project）。保留所有权利。
+      </p>
+
+      <!-- 社区维护 / Community -->
+      <p>
+        Made with <span class="text-[var(--vermilion)]" aria-hidden="true">❤</span> by the Li Guangbi Community.<br>
+        由李光弼社区（Li Guangbi Community）用 <span class="text-[var(--vermilion)]" aria-hidden="true">❤</span> 构建与维护。
+      </p>
+
+      <!-- 开源许可 / Open Source License -->
+      <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <span class="serif font-bold tracking-[.08em] text-[var(--vermilion-deep)] shrink-0">开源协议 / License</span>
+        <span class="text-[var(--bronze)] shrink-0" aria-hidden="true">&middot;</span>
+        <span class="flex-1 min-w-[240px]">
+          本项目源码基于 MIT 协议开源，原创整理内容遵循 CC BY-SA 4.0 协议共享。<br>
+          Source code is licensed under the MIT License; original curated content is licensed under CC BY-SA 4.0.
+        </span>
+      </p>
+
+      <!-- 版权声明 / Copyright Notice -->
+      <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <span class="serif font-bold tracking-[.08em] text-[var(--vermilion-deep)] shrink-0">版权声明 / Copyright Notice</span>
+        <span class="text-[var(--bronze)] shrink-0" aria-hidden="true">&middot;</span>
+        <span class="flex-1 min-w-[240px]">
+          本站部分内容及参考资料转载自互联网，版权归原作者及原出处所有。如涉及侵权，请联系我们及时删除。<br>
+          Some content and references on this site are reproduced from the Internet; copyright belongs to the original authors and sources. Please contact us for prompt removal if any infringement is involved.
+        </span>
+      </p>
+
+      <!-- 联系我们 / Contact Us -->
+      <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <span class="serif font-bold tracking-[.08em] text-[var(--vermilion-deep)] shrink-0">联系我们 / Contact Us</span>
+        <span class="text-[var(--bronze)] shrink-0" aria-hidden="true">&middot;</span>
+        <span class="tracking-[.02em] break-all" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;">Email: support at liguangbi.org</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://events.vercount.one/js"></script>
+<script>
+// 计数服务只统计 http/https 页面；以本地文件方式打开时无法连上，这里兜底保留该行显示
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var c = document.getElementById('vercount_container_page_pv');
+    var v = document.getElementById('vercount_value_page_pv');
+    if (!c || !v) return;
+    if (c.style.display === 'none') {
+      if (!v.textContent || v.textContent === '0') v.textContent = '—';
+      c.style.display = 'inline';
+    }
+  }, 6500);
+});
+</script>
+
+</body>
+</html>
